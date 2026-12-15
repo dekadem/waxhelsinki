@@ -1,5 +1,15 @@
 [
   {
+    "id": "mix-028",
+    "title": "WAXMIX 028",
+    "duration": "1:08:33",
+    "description": "A 68-minute session recorded on 12 April 2026.",
+    "audioUrl": "https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/waxmix-028.m4a",
+    "artUrl": "./cover.jpg",
+    "artAlt": "WAXMIX 028 artwork",
+    "audioType": "audio/mp4"
+  },
+  {
     "id": "mix-027",
     "title": "WAXMIX 027",
     "duration": "3:00:00",
