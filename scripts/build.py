@@ -7,6 +7,7 @@ Outputs:
   - the "Listen on" podcast platform links (index.html + every mix page) and
     the matching "sameAs" URLs in the PodcastSeries JSON-LD
   - the About section bio + links inside index.html
+  - the footer "Connect" links (index.html + every mix page)
   - sitemap.xml
   - robots.txt
 """
@@ -42,6 +43,19 @@ ABOUT_LINKS: list[tuple[str, str]] = [
     ("Listen on Mixcloud", "https://www.mixcloud.com/stelmo/"),
 ]
 
+# Footer "Connect" links on the home page and every mix page, in display order.
+# https:// links open in a new tab (target="_blank" rel="noopener noreferrer");
+# mailto: links open in place.
+CONNECT_LINKS: list[tuple[str, str]] = [
+    ("Facebook", "https://www.facebook.com/waxhelsinki"),
+    ("Bandcamp", "https://elmosaukko.bandcamp.com"),
+    ("Resident Advisor", "https://ra.co/dj/elmo"),
+    ("SoundCloud", "https://soundcloud.com/elmo"),
+    ("Spotify", "https://open.spotify.com/playlist/1P2W1EB123Cu40eadH1QQc"),
+    ("Mixcloud", "https://www.mixcloud.com/stelmo/"),
+    ("EMAIL", "mailto:dekadem@gmail.com"),
+]
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ROOT_RESOLVED = ROOT.resolve()
 TEMPLATE_PATH = ROOT / "_template" / "mix.html"
@@ -55,6 +69,8 @@ PODCAST_LINKS_START_MARKER = "<!-- PODCAST-LINKS-START -->"
 PODCAST_LINKS_END_MARKER = "<!-- PODCAST-LINKS-END -->"
 ABOUT_START_MARKER = "<!-- ABOUT-START -->"
 ABOUT_END_MARKER = "<!-- ABOUT-END -->"
+CONNECT_LINKS_START_MARKER = "<!-- CONNECT-LINKS-START -->"
+CONNECT_LINKS_END_MARKER = "<!-- CONNECT-LINKS-END -->"
 JSON_LD_SCRIPT_RE = re.compile(
     r'(<script type="application/ld\+json">\n)(.*?)(\n\s*</script>)', re.DOTALL
 )
@@ -163,8 +179,11 @@ def json_ld_script_body(data) -> str:
     )
 
 
-def validated_links(entries: list[tuple[str, str]], name: str) -> list[tuple[str, str]]:
-    """(label, url) entries, checked: non-empty label, absolute https URL, no duplicates."""
+def validated_links(
+    entries: list[tuple[str, str]], name: str, allow_mailto: bool = False
+) -> list[tuple[str, str]]:
+    """(label, url) entries, checked: non-empty label, absolute https URL
+    (or mailto: when allow_mailto), no duplicates."""
     seen: set[str] = set()
     links: list[tuple[str, str]] = []
     for entry in entries:
@@ -174,8 +193,10 @@ def validated_links(entries: list[tuple[str, str]], name: str) -> list[tuple[str
         parsed = urllib.parse.urlsplit(url)
         if not label:
             raise ValueError(f"{name} entry has an empty label: {entry!r}")
-        if parsed.scheme != "https" or not parsed.netloc:
-            raise ValueError(f"{name} URL must be an absolute https:// URL: {url!r}")
+        is_mailto = allow_mailto and parsed.scheme == "mailto" and bool(parsed.path)
+        if not is_mailto and (parsed.scheme != "https" or not parsed.netloc):
+            allowed = "an absolute https:// or mailto: URL" if allow_mailto else "an absolute https:// URL"
+            raise ValueError(f"{name} URL must be {allowed}: {url!r}")
         if url in seen:
             raise ValueError(f"Duplicate {name} URL: {url!r}")
         seen.add(url)
@@ -224,6 +245,17 @@ def about_html(indent: str) -> str:
             f"\n{indent}</div>"
         )
     return body
+
+
+def connect_links_html(indent: str) -> str:
+    """Footer "Connect" anchors (one per line, each prefixed by a newline + indent)."""
+    anchors = []
+    for label, url in validated_links(CONNECT_LINKS, "CONNECT_LINKS", allow_mailto=True):
+        attrs = "" if url.startswith("mailto:") else ' target="_blank" rel="noopener noreferrer"'
+        anchors.append(
+            f'\n{indent}<a class="feed-link" href="{html.escape(url)}"{attrs}>{html.escape(label)}</a>'
+        )
+    return "".join(anchors)
 
 
 def podcast_same_as() -> list[str]:
@@ -367,6 +399,9 @@ def write_index(mixes: list[dict]) -> None:
         " " * 6,
     )
     updated = replace_between_markers(updated, ABOUT_START_MARKER, ABOUT_END_MARKER, about_html(" " * 6), " " * 6)
+    updated = replace_between_markers(
+        updated, CONNECT_LINKS_START_MARKER, CONNECT_LINKS_END_MARKER, connect_links_html(" " * 8), " " * 8
+    )
     updated = update_index_json_ld(updated)
     INDEX_PATH.write_text(updated, encoding="utf-8")
 
@@ -473,8 +508,9 @@ def build():
             "audioType": audio_type,
             "jsonLd": mix_json_ld(mix, mix_id, audio_type, absolute_media_url(art_src)),
             "podcastLinks": podcast_links_html(" " * 6),
+            "connectLinks": connect_links_html(" " * 8),
         }
-        rendered = render_template(template, replacements, raw_keys={"jsonLd", "podcastLinks"})
+        rendered = render_template(template, replacements, raw_keys={"jsonLd", "podcastLinks", "connectLinks"})
 
         out_path = (output_dir / f"{mix_id}.html").resolve()
         if ROOT_RESOLVED not in out_path.parents:
@@ -493,6 +529,7 @@ def build():
     print(f"Prerendered {len(mixes)} mix cards into {INDEX_PATH.name}")
     print(f"Rendered {len(validated_podcast_links())} podcast platform link(s) (Listen on + JSON-LD sameAs)")
     print(f"Rendered About section into {INDEX_PATH.name} ({len(ABOUT_LINKS)} link(s))")
+    print(f"Rendered {len(CONNECT_LINKS)} footer Connect link(s) into {INDEX_PATH.name} + mix pages")
     print(f"Wrote {SITEMAP_PATH.name} ({len(mixes) + 1} URLs) and {ROBOTS_PATH.name}")
 
 
