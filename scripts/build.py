@@ -6,6 +6,7 @@ Outputs:
   - the prerendered mix cards inside index.html's #mix-grid
   - the "Listen on" podcast platform links (index.html + every mix page) and
     the matching "sameAs" URLs in the PodcastSeries JSON-LD
+  - the About section bio + links inside index.html
   - sitemap.xml
   - robots.txt
 """
@@ -26,6 +27,21 @@ PODCAST_LINKS: list[tuple[str, str]] = [
     # ("YouTube", "https://www.youtube.com/@waxhelsinki"),
 ]
 
+# Home page "About" section: bio paragraph and the links shown under it.
+# Links use the same ("Label", "https://...") shape and validation as
+# PODCAST_LINKS. The bio is plain text (HTML-escaped on render).
+ABOUT_BIO = (
+    "Elmo Saukko is a Helsinki-based DJ whose groove-driven house and techno sets "
+    "have lit up clubs like Ääniwalli and Kaiku, as well as Flow Festival "
+    "afterparties. Known for his seamless flow and his ability to read the crowd, "
+    "he brings warmth and energy to the underground dance floor. He has shared the "
+    "decks with Raresh, Praslea, Mathias Tanzmann, Robert Dietz, DVS1 and Charles "
+    "Webster, among others, and played in Stockholm, Tallinn, Berlin and Barcelona."
+)
+ABOUT_LINKS: list[tuple[str, str]] = [
+    ("Listen on Mixcloud", "https://www.mixcloud.com/stelmo/"),
+]
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ROOT_RESOLVED = ROOT.resolve()
 TEMPLATE_PATH = ROOT / "_template" / "mix.html"
@@ -37,6 +53,8 @@ CARDS_START_MARKER = "<!-- MIX-CARDS-START -->"
 CARDS_END_MARKER = "<!-- MIX-CARDS-END -->"
 PODCAST_LINKS_START_MARKER = "<!-- PODCAST-LINKS-START -->"
 PODCAST_LINKS_END_MARKER = "<!-- PODCAST-LINKS-END -->"
+ABOUT_START_MARKER = "<!-- ABOUT-START -->"
+ABOUT_END_MARKER = "<!-- ABOUT-END -->"
 JSON_LD_SCRIPT_RE = re.compile(
     r'(<script type="application/ld\+json">\n)(.*?)(\n\s*</script>)', re.DOTALL
 )
@@ -145,24 +163,36 @@ def json_ld_script_body(data) -> str:
     )
 
 
-def validated_podcast_links() -> list[tuple[str, str]]:
-    """PODCAST_LINKS, checked: non-empty label, absolute https URL, no duplicates."""
+def validated_links(entries: list[tuple[str, str]], name: str) -> list[tuple[str, str]]:
+    """(label, url) entries, checked: non-empty label, absolute https URL, no duplicates."""
     seen: set[str] = set()
     links: list[tuple[str, str]] = []
-    for entry in PODCAST_LINKS:
+    for entry in entries:
         if not isinstance(entry, tuple) or len(entry) != 2:
-            raise ValueError(f"PODCAST_LINKS entry must be a (label, url) tuple: {entry!r}")
+            raise ValueError(f"{name} entry must be a (label, url) tuple: {entry!r}")
         label, url = (str(part).strip() for part in entry)
         parsed = urllib.parse.urlsplit(url)
         if not label:
-            raise ValueError(f"PODCAST_LINKS entry has an empty label: {entry!r}")
+            raise ValueError(f"{name} entry has an empty label: {entry!r}")
         if parsed.scheme != "https" or not parsed.netloc:
-            raise ValueError(f"PODCAST_LINKS URL must be an absolute https:// URL: {url!r}")
+            raise ValueError(f"{name} URL must be an absolute https:// URL: {url!r}")
         if url in seen:
-            raise ValueError(f"Duplicate PODCAST_LINKS URL: {url!r}")
+            raise ValueError(f"Duplicate {name} URL: {url!r}")
         seen.add(url)
         links.append((label, url))
     return links
+
+
+def validated_podcast_links() -> list[tuple[str, str]]:
+    return validated_links(PODCAST_LINKS, "PODCAST_LINKS")
+
+
+def external_link_anchors(links: list[tuple[str, str]], indent: str) -> str:
+    return "".join(
+        f'\n{indent}<a class="feed-link" href="{html.escape(url)}" '
+        f'target="_blank" rel="noopener noreferrer">{html.escape(label)}</a>'
+        for label, url in links
+    )
 
 
 def podcast_links_html(indent: str) -> str:
@@ -170,11 +200,7 @@ def podcast_links_html(indent: str) -> str:
     links = validated_podcast_links()
     if not links:
         return ""
-    anchors = "".join(
-        f'\n{indent}    <a class="feed-link" href="{html.escape(url)}" '
-        f'target="_blank" rel="noopener noreferrer">{html.escape(label)}</a>'
-        for label, url in links
-    )
+    anchors = external_link_anchors(links, indent + "    ")
     return (
         f'\n{indent}<div class="listen-on">'
         f'\n{indent}  <div class="label">Listen on</div>'
@@ -182,6 +208,22 @@ def podcast_links_html(indent: str) -> str:
         f"\n{indent}  </div>"
         f"\n{indent}</div>"
     )
+
+
+def about_html(indent: str) -> str:
+    """The About section body: bio paragraph plus its links (if any)."""
+    bio = ABOUT_BIO.strip()
+    if not bio:
+        raise ValueError("ABOUT_BIO must not be empty")
+    body = f'\n{indent}<p class="about-bio">{html.escape(bio)}</p>'
+    links = validated_links(ABOUT_LINKS, "ABOUT_LINKS")
+    if links:
+        body += (
+            f'\n{indent}<div class="footer-links about-links">'
+            f"{external_link_anchors(links, indent + '  ')}"
+            f"\n{indent}</div>"
+        )
+    return body
 
 
 def podcast_same_as() -> list[str]:
@@ -324,6 +366,7 @@ def write_index(mixes: list[dict]) -> None:
         podcast_links_html(" " * 6),
         " " * 6,
     )
+    updated = replace_between_markers(updated, ABOUT_START_MARKER, ABOUT_END_MARKER, about_html(" " * 6), " " * 6)
     updated = update_index_json_ld(updated)
     INDEX_PATH.write_text(updated, encoding="utf-8")
 
@@ -449,6 +492,7 @@ def build():
     print(f"Built {len(mixes)} mix pages from {TEMPLATE_PATH.name}")
     print(f"Prerendered {len(mixes)} mix cards into {INDEX_PATH.name}")
     print(f"Rendered {len(validated_podcast_links())} podcast platform link(s) (Listen on + JSON-LD sameAs)")
+    print(f"Rendered About section into {INDEX_PATH.name} ({len(ABOUT_LINKS)} link(s))")
     print(f"Wrote {SITEMAP_PATH.name} ({len(mixes) + 1} URLs) and {ROBOTS_PATH.name}")
 
 
