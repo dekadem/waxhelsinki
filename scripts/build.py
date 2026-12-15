@@ -18,9 +18,10 @@ import urllib.parse
 
 # Podcast platforms shown under "Listen on" on every page and emitted as
 # "sameAs" in the PodcastSeries JSON-LD. Add a platform with one line:
-# ("Label", "https://..."). Order here is display order.
+# ("Label", "https://..."). Order here is display order. With an empty list
+# the "Listen on" block and the JSON-LD "sameAs" are omitted entirely.
+# Spotify was removed: Spotify rejects music-only (DJ mix) podcast shows.
 PODCAST_LINKS: list[tuple[str, str]] = [
-    ("Spotify", "https://open.spotify.com/show/4P4GaaiaL5Nss6wHZUZYSJ"),
     # ("Apple Podcasts", "https://podcasts.apple.com/podcast/idXXXXXXXXXX"),
     # ("YouTube", "https://www.youtube.com/@waxhelsinki"),
 ]
