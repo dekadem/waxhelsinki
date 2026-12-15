@@ -42,13 +42,27 @@ function sanitizeMixId(value) {
   return encodeURIComponent(id);
 }
 
+// Cloudflare Pages serves clean URLs (/mix-028, /) and 308-redirects the .html
+// forms, so links always use clean URLs; the parsers still accept legacy paths.
+const HOME_PATH = "/";
+const MIX_PATH_RE = /\/(mix-\d+)(?:\.html)?$/i;
+const HOME_PATH_RE = /\/(?:index(?:\.html)?)?$/i;
+
 function parseMixIdFromPath(pathname) {
-  const match = String(pathname || "").match(/\/(mix-\d+)\.html$/i);
+  const match = String(pathname || "").match(MIX_PATH_RE);
   return match ? match[1].toLowerCase() : "";
 }
 
+function isMixPath(pathname) {
+  return MIX_PATH_RE.test(String(pathname || ""));
+}
+
+function isHomePath(pathname) {
+  return HOME_PATH_RE.test(String(pathname || ""));
+}
+
 function getMixHref(mixId) {
-  return `./${sanitizeMixId(mixId)}.html`;
+  return `/${sanitizeMixId(mixId)}`;
 }
 
 function isValidMix(value) {
@@ -716,9 +730,9 @@ function applyRoute(pathname, replaceState) {
       setShellVisibility(false);
       document.title = "Not found | wax helsinki";
       if (replaceState) {
-        history.replaceState({}, "", "./index.html");
+        history.replaceState({}, "", HOME_PATH);
       } else {
-        history.pushState({}, "", "./index.html");
+        history.pushState({}, "", HOME_PATH);
       }
       return true;
     }
@@ -728,7 +742,7 @@ function applyRoute(pathname, replaceState) {
       document.title = `${mix.title} | wax helsinki`;
     }
     scrollToMixTitle(scrollBehavior);
-    const normalized = `./${mixId}.html`;
+    const normalized = getMixHref(mixId);
     if (replaceState) {
       history.replaceState({ mixId }, "", normalized);
     } else {
@@ -740,16 +754,11 @@ function applyRoute(pathname, replaceState) {
   setShellVisibility(false);
   document.title = "WAX HELSINKI | Sonic Brutalism";
   window.scrollTo({ top: 0, behavior: scrollBehavior });
-  const isHomePath = /\/(?:index\.html)?$/i.test(pathname);
-  const currentIsHomePath = /\/(?:index\.html)?$/i.test(location.pathname);
-  if (isHomePath && !currentIsHomePath) {
-    if (replaceState) {
-      history.replaceState({}, "", "./index.html");
-    } else {
-      history.pushState({}, "", "./index.html");
-    }
-  } else if (replaceState && !currentIsHomePath) {
-    history.replaceState({}, "", "./index.html");
+  // Always settle on the clean "/" (legacy /index.html is replaced, not pushed).
+  if (!replaceState && !isHomePath(location.pathname)) {
+    history.pushState({}, "", HOME_PATH);
+  } else if (location.pathname !== HOME_PATH) {
+    history.replaceState({}, "", HOME_PATH);
   }
   return true;
 }
@@ -770,8 +779,8 @@ function handleSpaNavigation() {
     const url = new URL(href, location.href);
     const sameOrigin = url.origin === location.origin;
     if (!sameOrigin) return;
-    const isMix = /\/mix-\d+\.html$/i.test(url.pathname);
-    const isHome = /\/(?:index\.html)?$/i.test(url.pathname);
+    const isMix = isMixPath(url.pathname);
+    const isHome = isHomePath(url.pathname);
     if (hasSpaShell) {
       if (!isMix && !isHome) return;
     } else if (!isMix) {
@@ -785,8 +794,7 @@ function handleSpaNavigation() {
 
   window.addEventListener("popstate", () => {
     if (hasStandaloneMixPage) {
-      const isMix = /\/mix-\d+\.html$/i.test(location.pathname);
-      if (!isMix) return;
+      if (!isMixPath(location.pathname)) return;
     }
     applyRoute(location.pathname, true);
   });
@@ -830,6 +838,11 @@ function handleSpaNavigation() {
   const rootMixId = root?.dataset.mixId ? String(root.dataset.mixId).trim() : "";
   if (rootMixId && MIXES.find((item) => item.id === rootMixId)) {
     renderMixPageById(rootMixId);
+    // Standalone page reached via a legacy /mix-NNN.html URL: show the clean URL.
+    const cleanHref = getMixHref(rootMixId);
+    if (location.pathname !== cleanHref && parseMixIdFromPath(location.pathname) === rootMixId) {
+      history.replaceState({ mixId: rootMixId }, "", cleanHref + location.search + location.hash);
+    }
   } else if (!rootMixId) {
     applyRoute(location.pathname, true);
   }

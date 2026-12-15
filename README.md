@@ -24,6 +24,10 @@ deploy.sh               Build + deploy to Cloudflare Pages
 publish_episode.sh      Upload audio, update data, build, deploy
 ```
 
+## URLs
+
+Internal links always use clean, root-relative URLs (`/`, `/mix-028`). Cloudflare Pages serves `mix-028.html` at `/mix-028` and 308-redirects `/mix-028.html` -> `/mix-028` and `/index.html` -> `/`, so never link to the `.html` forms. `app.js` still accepts the legacy `.html` paths when parsing routes.
+
 ## Add a new episode (one command)
 
 ```bash
