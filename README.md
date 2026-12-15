@@ -9,13 +9,13 @@ Live URLs:
 
 ```text
 mixes.json              Single source of truth for all mix data
-index.html              Home page (mix cards between MIX-CARDS markers are generated)
+index.html              Home page (content between MIX-CARDS, PODCAST-LINKS, ABOUT and CONNECT-LINKS markers is generated)
 404.html                Not-found page (real 404 status on Cloudflare Pages)
 styles.css              All CSS (shared by index + mix pages)
 app.js                  Client logic (player, rendering, SPA routing)
 _template/mix.html      Template for generated mix detail pages
 scripts/
-  build.py              Generates mix-*.html, index.html cards + podcast links, sitemap.xml, robots.txt
+  build.py              Generates mix-*.html, index.html cards + podcast links + About section, footer Connect links, sitemap.xml, robots.txt
   publish_episode.py    Adds new mix to mixes.json + feed.xml
 mix-*.html              Generated (do not edit directly)
 sitemap.xml, robots.txt Generated (do not edit directly)

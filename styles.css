@@ -113,6 +113,21 @@ h1, h2, h3, .label, .brand, .btn {
   line-height: 0.95;
 }
 
+/* === About (home) === */
+.section-about {
+  padding: 72px 20px;
+  background: var(--bg);
+  color: var(--black);
+}
+.about-bio {
+  max-width: 760px;
+  margin: 0 0 28px;
+  font-size: clamp(17px, 2vw, 21px);
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+.about-bio:last-child { margin-bottom: 0; }
+
 /* === Mix grid (home) === */
 .mix-grid {
   display: grid;
@@ -502,6 +517,8 @@ audio {
   }
 }
 @media (max-width: 640px) {
+  .section-about { padding: 56px 20px; }
+  .section-about .section-head { margin-bottom: 28px; }
   .mix-desc {
     font-size: 15px;
     line-height: 1.4;

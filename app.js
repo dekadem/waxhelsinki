@@ -702,12 +702,14 @@ function renderMixPageById(mixId) {
 function setShellVisibility(showMixPage) {
   const hero = document.querySelector(".hero");
   const mixes = document.getElementById("mixes");
+  const about = document.getElementById("about");
   const shell = document.getElementById("mix-page-shell");
   if (!shell) return;
 
   shell.hidden = !showMixPage;
   if (hero) hero.hidden = showMixPage;
   if (mixes) mixes.hidden = showMixPage;
+  if (about) about.hidden = showMixPage;
 }
 
 function scrollToMixTitle(behavior = "auto") {
