@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://waxhelsinki.pages.dev/sitemap.xml
