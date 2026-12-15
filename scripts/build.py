@@ -4,6 +4,8 @@
 Outputs:
   - mix-*.html (one page per mix)
   - the prerendered mix cards inside index.html's #mix-grid
+  - the "Listen on" podcast platform links (index.html + every mix page) and
+    the matching "sameAs" URLs in the PodcastSeries JSON-LD
   - sitemap.xml
   - robots.txt
 """
@@ -14,6 +16,15 @@ import pathlib
 import re
 import urllib.parse
 
+# Podcast platforms shown under "Listen on" on every page and emitted as
+# "sameAs" in the PodcastSeries JSON-LD. Add a platform with one line:
+# ("Label", "https://..."). Order here is display order.
+PODCAST_LINKS: list[tuple[str, str]] = [
+    ("Spotify", "https://open.spotify.com/show/4P4GaaiaL5Nss6wHZUZYSJ"),
+    # ("Apple Podcasts", "https://podcasts.apple.com/podcast/idXXXXXXXXXX"),
+    # ("YouTube", "https://www.youtube.com/@waxhelsinki"),
+]
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ROOT_RESOLVED = ROOT.resolve()
 TEMPLATE_PATH = ROOT / "_template" / "mix.html"
@@ -23,10 +34,16 @@ SITEMAP_PATH = ROOT / "sitemap.xml"
 ROBOTS_PATH = ROOT / "robots.txt"
 CARDS_START_MARKER = "<!-- MIX-CARDS-START -->"
 CARDS_END_MARKER = "<!-- MIX-CARDS-END -->"
+PODCAST_LINKS_START_MARKER = "<!-- PODCAST-LINKS-START -->"
+PODCAST_LINKS_END_MARKER = "<!-- PODCAST-LINKS-END -->"
+JSON_LD_SCRIPT_RE = re.compile(
+    r'(<script type="application/ld\+json">\n)(.*?)(\n\s*</script>)', re.DOTALL
+)
 TEMPLATE_PLACEHOLDER_RE = re.compile(r"\{\{(\w+)\}\}")
 MIX_ID_RE = re.compile(r"^mix-\d+$")
 HTTP_URL_RE = re.compile(r"^https?://", re.IGNORECASE)
 SITE_ORIGIN = "https://waxhelsinki.pages.dev"
+PODCAST_SERIES_ID = f"{SITE_ORIGIN}/#podcast"
 DEFAULT_ART_SRC = "./cover.jpg"
 DEFAULT_ART_WIDTH = "3000"
 DEFAULT_ART_HEIGHT = "3000"
@@ -127,6 +144,49 @@ def json_ld_script_body(data) -> str:
     )
 
 
+def validated_podcast_links() -> list[tuple[str, str]]:
+    """PODCAST_LINKS, checked: non-empty label, absolute https URL, no duplicates."""
+    seen: set[str] = set()
+    links: list[tuple[str, str]] = []
+    for entry in PODCAST_LINKS:
+        if not isinstance(entry, tuple) or len(entry) != 2:
+            raise ValueError(f"PODCAST_LINKS entry must be a (label, url) tuple: {entry!r}")
+        label, url = (str(part).strip() for part in entry)
+        parsed = urllib.parse.urlsplit(url)
+        if not label:
+            raise ValueError(f"PODCAST_LINKS entry has an empty label: {entry!r}")
+        if parsed.scheme != "https" or not parsed.netloc:
+            raise ValueError(f"PODCAST_LINKS URL must be an absolute https:// URL: {url!r}")
+        if url in seen:
+            raise ValueError(f"Duplicate PODCAST_LINKS URL: {url!r}")
+        seen.add(url)
+        links.append((label, url))
+    return links
+
+
+def podcast_links_html(indent: str) -> str:
+    """The "Listen on" block (empty string when there are no platforms)."""
+    links = validated_podcast_links()
+    if not links:
+        return ""
+    anchors = "".join(
+        f'\n{indent}    <a class="feed-link" href="{html.escape(url)}" '
+        f'target="_blank" rel="noopener noreferrer">{html.escape(label)}</a>'
+        for label, url in links
+    )
+    return (
+        f'\n{indent}<div class="listen-on">'
+        f'\n{indent}  <div class="label">Listen on</div>'
+        f'\n{indent}  <div class="footer-links">{anchors}'
+        f"\n{indent}  </div>"
+        f"\n{indent}</div>"
+    )
+
+
+def podcast_same_as() -> list[str]:
+    return [url for _, url in validated_podcast_links()]
+
+
 def mix_canonical_url(mix_id: str) -> str:
     return f"{SITE_ORIGIN}/{mix_id}"
 
@@ -153,12 +213,16 @@ def mix_json_ld(mix: dict, mix_id: str, audio_type: str, image_url: str) -> str:
     if iso_duration:
         audio["duration"] = iso_duration
     data["audio"] = audio
-    data["isPartOf"] = {
+    series = {
         "@type": "PodcastSeries",
-        "@id": f"{SITE_ORIGIN}/#podcast",
+        "@id": PODCAST_SERIES_ID,
         "name": "WAX HELSINKI",
         "url": f"{SITE_ORIGIN}/",
     }
+    same_as = podcast_same_as()
+    if same_as:
+        series["sameAs"] = same_as
+    data["isPartOf"] = series
     return json_ld_script_body(data)
 
 
@@ -210,24 +274,56 @@ def mix_card_html(mix: dict, mix_id: str, fetch_priority: str) -> str:
         </article>"""
 
 
-def write_index_cards(mixes: list[dict]) -> None:
-    index_html = INDEX_PATH.read_text(encoding="utf-8")
-    start = index_html.find(CARDS_START_MARKER)
-    end = index_html.find(CARDS_END_MARKER)
+def replace_between_markers(text: str, start_marker: str, end_marker: str, content: str, closing_indent: str) -> str:
+    start = text.find(start_marker)
+    end = text.find(end_marker)
     if start < 0 or end < 0 or end < start:
-        raise ValueError(f"{INDEX_PATH.name} is missing {CARDS_START_MARKER} / {CARDS_END_MARKER} markers")
-    if index_html.count(CARDS_START_MARKER) != 1 or index_html.count(CARDS_END_MARKER) != 1:
-        raise ValueError(f"{INDEX_PATH.name} must contain exactly one pair of mix card markers")
+        raise ValueError(f"{INDEX_PATH.name} is missing {start_marker} / {end_marker} markers")
+    if text.count(start_marker) != 1 or text.count(end_marker) != 1:
+        raise ValueError(f"{INDEX_PATH.name} must contain exactly one {start_marker} / {end_marker} pair")
+    return text[: start + len(start_marker)] + content + "\n" + closing_indent + text[end:]
+
+
+def update_index_json_ld(index_html: str) -> str:
+    """Set (or remove, if PODCAST_LINKS is empty) sameAs on the homepage PodcastSeries node."""
+    matches = list(JSON_LD_SCRIPT_RE.finditer(index_html))
+    if len(matches) != 1:
+        raise ValueError(f"{INDEX_PATH.name} must contain exactly one JSON-LD <script>")
+    match = matches[0]
+    data = json.loads(match.group(2))
+    nodes = data.get("@graph", [data]) if isinstance(data, dict) else []
+    series = [n for n in nodes if isinstance(n, dict) and n.get("@id") == PODCAST_SERIES_ID]
+    if len(series) != 1 or series[0].get("@type") != "PodcastSeries":
+        raise ValueError(f"{INDEX_PATH.name} JSON-LD must contain one PodcastSeries node '{PODCAST_SERIES_ID}'")
+    node = series[0]
+    node.pop("sameAs", None)
+    same_as = podcast_same_as()
+    if same_as:
+        node["sameAs"] = same_as
+    return (
+        index_html[: match.start()]
+        + match.group(1)
+        + json_ld_script_body(data)
+        + match.group(3)
+        + index_html[match.end():]
+    )
+
+
+def write_index(mixes: list[dict]) -> None:
+    index_html = INDEX_PATH.read_text(encoding="utf-8")
     cards = "".join(
         mix_card_html(mix, mix["id"].strip(), "high" if i == 0 else "low")
         for i, mix in enumerate(mixes)
     )
-    updated = (
-        index_html[: start + len(CARDS_START_MARKER)]
-        + cards
-        + "\n        "
-        + index_html[end:]
+    updated = replace_between_markers(index_html, CARDS_START_MARKER, CARDS_END_MARKER, cards, " " * 8)
+    updated = replace_between_markers(
+        updated,
+        PODCAST_LINKS_START_MARKER,
+        PODCAST_LINKS_END_MARKER,
+        podcast_links_html(" " * 6),
+        " " * 6,
     )
+    updated = update_index_json_ld(updated)
     INDEX_PATH.write_text(updated, encoding="utf-8")
 
 
@@ -332,8 +428,9 @@ def build():
             "audioUrl": mix["audioUrl"],
             "audioType": audio_type,
             "jsonLd": mix_json_ld(mix, mix_id, audio_type, absolute_media_url(art_src)),
+            "podcastLinks": podcast_links_html(" " * 6),
         }
-        rendered = render_template(template, replacements, raw_keys={"jsonLd"})
+        rendered = render_template(template, replacements, raw_keys={"jsonLd", "podcastLinks"})
 
         out_path = (output_dir / f"{mix_id}.html").resolve()
         if ROOT_RESOLVED not in out_path.parents:
@@ -344,12 +441,13 @@ def build():
         if existing_mix_page.name not in expected_filenames:
             existing_mix_page.unlink()
 
-    write_index_cards(mixes)
+    write_index(mixes)
     write_sitemap(mixes)
     write_robots()
 
     print(f"Built {len(mixes)} mix pages from {TEMPLATE_PATH.name}")
     print(f"Prerendered {len(mixes)} mix cards into {INDEX_PATH.name}")
+    print(f"Rendered {len(validated_podcast_links())} podcast platform link(s) (Listen on + JSON-LD sameAs)")
     print(f"Wrote {SITEMAP_PATH.name} ({len(mixes) + 1} URLs) and {ROBOTS_PATH.name}")
 
 

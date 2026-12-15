@@ -15,7 +15,7 @@ styles.css              All CSS (shared by index + mix pages)
 app.js                  Client logic (player, rendering, SPA routing)
 _template/mix.html      Template for generated mix detail pages
 scripts/
-  build.py              Generates mix-*.html, index.html cards, sitemap.xml, robots.txt
+  build.py              Generates mix-*.html, index.html cards + podcast links, sitemap.xml, robots.txt
   publish_episode.py    Adds new mix to mixes.json + feed.xml
 mix-*.html              Generated (do not edit directly)
 sitemap.xml, robots.txt Generated (do not edit directly)
@@ -57,6 +57,20 @@ python3 scripts/build.py && npx wrangler@4.83.0 pages dev
 This serves the site at `http://localhost:8788`. Edits to `app.js`, `styles.css`, and `index.html` are live on refresh.
 
 The home page mix cards are server-rendered into `index.html` by `scripts/build.py` (so crawlers see every mix); `app.js` keeps them as-is when they match `mixes.json` and re-renders them otherwise. Re-run `python3 scripts/build.py` after changing `mixes.json` or `_template/mix.html` to regenerate `mix-*.html`, the home page cards, `sitemap.xml` and `robots.txt`.
+
+## Podcast platform links ("Listen on")
+
+The "Listen on" links (in the "Podcast feed" strip on the home page and every mix page) and the `sameAs` URLs of the `PodcastSeries` JSON-LD are all generated from one list, `PODCAST_LINKS` at the top of `scripts/build.py`:
+
+```python
+PODCAST_LINKS: list[tuple[str, str]] = [
+    ("Spotify", "https://open.spotify.com/show/4P4GaaiaL5Nss6wHZUZYSJ"),
+    # ("Apple Podcasts", "https://podcasts.apple.com/podcast/idXXXXXXXXXX"),
+    # ("YouTube", "https://www.youtube.com/@waxhelsinki"),
+]
+```
+
+To add a platform, add (or uncomment) one `("Label", "https://...")` line, then run `python3 scripts/build.py` (or `./deploy.sh`). URLs must be absolute `https://` URLs; list order is display order. In `index.html` the block lives between `<!-- PODCAST-LINKS-START -->` / `<!-- PODCAST-LINKS-END -->` (generated, do not edit by hand); mix pages get it via the `{{podcastLinks}}` placeholder in `_template/mix.html`. With an empty list the block and `sameAs` are omitted.
 
 ## Deploy (manual)
 
