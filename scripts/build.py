@@ -177,7 +177,8 @@ def render_template(template: str, replacements: dict[str, str], raw_keys: set[s
 
 def mix_card_html(mix: dict, mix_id: str, fetch_priority: str) -> str:
     """Server-side twin of mixCardHtml() in app.js."""
-    href = f"./{urllib.parse.quote(mix_id, safe='')}.html"
+    # Clean, root-relative URL: Cloudflare Pages 308-redirects /mix-NNN.html -> /mix-NNN.
+    href = f"/{urllib.parse.quote(mix_id, safe='')}"
     title = html.escape(mix["title"])
     duration = html.escape(mix["duration"])
     description = html.escape(mix["description"])
