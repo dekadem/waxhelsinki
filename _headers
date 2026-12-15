@@ -5,6 +5,13 @@
 /feed.xml
   Cache-Control: public, max-age=600, stale-while-revalidate=3600
 
+# Crawler files: short cache so sitemap updates for new episodes are picked up quickly.
+/robots.txt
+  Cache-Control: public, max-age=3600
+
+/sitemap.xml
+  Cache-Control: public, max-age=3600
+
 # Document HTML: always revalidate so deploys and new episode cards show promptly.
 /
   Cache-Control: public, max-age=0, must-revalidate

@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT_DIR"
 
-echo "-> Generating mix pages"
+echo "-> Generating mix pages, index cards, sitemap.xml and robots.txt"
 python3 scripts/build.py
 
 echo "-> Preparing dist/"
@@ -13,6 +13,9 @@ mkdir -p dist
 
 cp -f \
   index.html \
+  404.html \
+  robots.txt \
+  sitemap.xml \
   app.js \
   styles.css \
   mixes.json \

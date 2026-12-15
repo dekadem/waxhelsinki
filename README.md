@@ -9,14 +9,16 @@ Live URLs:
 
 ```text
 mixes.json              Single source of truth for all mix data
-index.html              Home page
+index.html              Home page (mix cards between MIX-CARDS markers are generated)
+404.html                Not-found page (real 404 status on Cloudflare Pages)
 styles.css              All CSS (shared by index + mix pages)
 app.js                  Client logic (player, rendering, SPA routing)
 _template/mix.html      Template for generated mix detail pages
 scripts/
-  build.py              Generates mix-*.html from template + mixes.json
+  build.py              Generates mix-*.html, index.html cards, sitemap.xml, robots.txt
   publish_episode.py    Adds new mix to mixes.json + feed.xml
 mix-*.html              Generated (do not edit directly)
+sitemap.xml, robots.txt Generated (do not edit directly)
 feed.xml                Podcast RSS feed
 deploy.sh               Build + deploy to Cloudflare Pages
 publish_episode.sh      Upload audio, update data, build, deploy
@@ -39,7 +41,7 @@ What this does automatically:
 1. Uploads the MP3 to R2 bucket `waxhelsinki-audio`
 2. Adds a new entry to `mixes.json`
 3. Adds a new episode item to `feed.xml`
-4. Generates all `mix-*.html` pages from the template
+4. Generates all `mix-*.html` pages, the home page mix cards, `sitemap.xml` and `robots.txt`
 5. Deploys updated site/feed to Cloudflare Pages
 
 ## Local dev server
@@ -50,7 +52,7 @@ python3 scripts/build.py && npx wrangler@4.83.0 pages dev
 
 This serves the site at `http://localhost:8788`. Edits to `app.js`, `styles.css`, and `index.html` are live on refresh.
 
-`mixes.json` is read at runtime by `app.js`, so homepage/runtime data updates show after refresh. Re-run `python3 scripts/build.py` after changing `mixes.json` or `_template/mix.html` to regenerate the static `mix-*.html` pages.
+The home page mix cards are server-rendered into `index.html` by `scripts/build.py` (so crawlers see every mix); `app.js` keeps them as-is when they match `mixes.json` and re-renders them otherwise. Re-run `python3 scripts/build.py` after changing `mixes.json` or `_template/mix.html` to regenerate `mix-*.html`, the home page cards, `sitemap.xml` and `robots.txt`.
 
 ## Deploy (manual)
 
@@ -58,7 +60,7 @@ This serves the site at `http://localhost:8788`. Edits to `app.js`, `styles.css`
 ./deploy.sh
 ```
 
-This runs `scripts/build.py` to regenerate mix pages, then deploys to Cloudflare Pages.
+This runs `scripts/build.py` to regenerate mix pages, home page cards, sitemap and robots.txt, then deploys to Cloudflare Pages.
 
 ## Regenerate mix pages only
 
