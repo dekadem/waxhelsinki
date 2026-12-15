@@ -92,7 +92,7 @@ def add_feed_item(
     enclosure.set("length", str(audio_length))
     enclosure.set("type", audio_type)
     ET.SubElement(item, f"{{{ITUNES_NS}}}duration").text = seconds_to_itunes_duration(duration_seconds)
-    ET.SubElement(item, f"{{{ITUNES_NS}}}explicit").text = "no"
+    ET.SubElement(item, f"{{{ITUNES_NS}}}explicit").text = "false"
     ET.SubElement(item, f"{{{ITUNES_NS}}}episodeType").text = "full"
     ET.SubElement(item, f"{{{ITUNES_NS}}}author").text = "wax helsinki"
     ET.SubElement(item, f"{{{ITUNES_NS}}}summary").text = description

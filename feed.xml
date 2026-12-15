@@ -15,18 +15,18 @@
       <itunes:name>wax helsinki</itunes:name>
       <itunes:email>dekadem@gmail.com</itunes:email>
     </itunes:owner>
-    <itunes:explicit>no</itunes:explicit>
+    <itunes:explicit>false</itunes:explicit>
     <itunes:category text="Music" />
     <itunes:image href="https://waxhelsinki.pages.dev/cover.jpg" />
 
-    <item><title>WAXMIX 028</title><description>A 68-minute session recorded on 12 April 2026.</description><pubDate>Tue, 15 Dec 2026 00:58:04 GMT</pubDate><guid isPermaLink="false">wax-helsinki-waxmix-028-20261215005804</guid><enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/waxmix-028.m4a" length="138324488" type="audio/mp4" /><itunes:duration>1:08:33</itunes:duration><itunes:explicit>no</itunes:explicit><itunes:episodeType>full</itunes:episodeType><itunes:author>wax helsinki</itunes:author><itunes:summary>A 68-minute session recorded on 12 April 2026.</itunes:summary></item><item><title>WAXMIX 027</title><description>A live three-hour transmission from Aaniwalli, moving from deep pressure into late-afternoon lift.</description><pubDate>Wed, 29 Apr 2026 18:54:35 GMT</pubDate><guid isPermaLink="false">wax-helsinki-waxmix-027-20260429185652</guid><enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/Ääniwalli 2013-03-05 klo 15-18.mp3" length="259203705" type="audio/mpeg" /><itunes:duration>3:00:00</itunes:duration><itunes:explicit>no</itunes:explicit><itunes:episodeType>full</itunes:episodeType><itunes:author>wax helsinki</itunes:author><itunes:summary>A live three-hour transmission from Aaniwalli, moving from deep pressure into late-afternoon lift.</itunes:summary></item><item><title>WAXMIX 026</title><description>A subterranean pulse of pressure and glow, where concrete rhythms bend into dawn-lit drift.</description><pubDate>Tue, 14 Apr 2026 10:16:52 GMT</pubDate><guid isPermaLink="false">wax-helsinki-waxmix-026-20260414101851</guid><enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/Elmo &amp; Konstantin @ Helsinginkatu UG.mp3" length="128902880" type="audio/mpeg" /><itunes:duration>2:14:13</itunes:duration><itunes:explicit>no</itunes:explicit><itunes:episodeType>full</itunes:episodeType><itunes:author>wax helsinki</itunes:author><itunes:summary>A subterranean pulse of pressure and glow, where concrete rhythms bend into dawn-lit drift.</itunes:summary></item><item><title>WAXMIX 025</title><description>Soft-edged momentum and shadowy swing, unfolding like a city exhale after midnight.</description><pubDate>Sun, 12 Apr 2026 14:27:24 GMT</pubDate><guid isPermaLink="false">wax-helsinki-waxmix-025-20260412143024</guid><enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/waxmix-025.mp3" length="140689388" type="audio/mpeg" /><itunes:duration>1:32:31</itunes:duration><itunes:explicit>no</itunes:explicit><itunes:episodeType>full</itunes:episodeType><itunes:author>wax helsinki</itunes:author><itunes:summary>Soft-edged momentum and shadowy swing, unfolding like a city exhale after midnight.</itunes:summary></item><item>
+    <item><title>WAXMIX 028</title><description>A 68-minute session recorded on 12 April 2026.</description><pubDate>Tue, 15 Dec 2026 00:58:04 GMT</pubDate><guid isPermaLink="false">wax-helsinki-waxmix-028-20261215005804</guid><enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/waxmix-028.m4a" length="138324488" type="audio/mp4" /><itunes:duration>1:08:33</itunes:duration><itunes:explicit>false</itunes:explicit><itunes:episodeType>full</itunes:episodeType><itunes:author>wax helsinki</itunes:author><itunes:summary>A 68-minute session recorded on 12 April 2026.</itunes:summary></item><item><title>WAXMIX 027</title><description>A live three-hour transmission from Aaniwalli, moving from deep pressure into late-afternoon lift.</description><pubDate>Wed, 29 Apr 2026 18:54:35 GMT</pubDate><guid isPermaLink="false">wax-helsinki-waxmix-027-20260429185652</guid><enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/waxmix-027.mp3" length="259203705" type="audio/mpeg" /><itunes:duration>3:00:00</itunes:duration><itunes:explicit>false</itunes:explicit><itunes:episodeType>full</itunes:episodeType><itunes:author>wax helsinki</itunes:author><itunes:summary>A live three-hour transmission from Aaniwalli, moving from deep pressure into late-afternoon lift.</itunes:summary></item><item><title>WAXMIX 026</title><description>A subterranean pulse of pressure and glow, where concrete rhythms bend into dawn-lit drift.</description><pubDate>Tue, 14 Apr 2026 10:16:52 GMT</pubDate><guid isPermaLink="false">wax-helsinki-waxmix-026-20260414101851</guid><enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/waxmix-026.mp3" length="128902880" type="audio/mpeg" /><itunes:duration>2:14:13</itunes:duration><itunes:explicit>false</itunes:explicit><itunes:episodeType>full</itunes:episodeType><itunes:author>wax helsinki</itunes:author><itunes:summary>A subterranean pulse of pressure and glow, where concrete rhythms bend into dawn-lit drift.</itunes:summary></item><item><title>WAXMIX 025</title><description>Soft-edged momentum and shadowy swing, unfolding like a city exhale after midnight.</description><pubDate>Sun, 12 Apr 2026 14:27:24 GMT</pubDate><guid isPermaLink="false">wax-helsinki-waxmix-025-20260412143024</guid><enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/waxmix-025.mp3" length="140689388" type="audio/mpeg" /><itunes:duration>1:32:31</itunes:duration><itunes:explicit>false</itunes:explicit><itunes:episodeType>full</itunes:episodeType><itunes:author>wax helsinki</itunes:author><itunes:summary>Soft-edged momentum and shadowy swing, unfolding like a city exhale after midnight.</itunes:summary></item><item>
       <title>WAXMIX 024</title>
       <description>Long corridors of groove and haze, tracing a slow arc between tension and release.</description>
       <pubDate>Sat, 11 Apr 2026 13:46:49 GMT</pubDate>
       <guid isPermaLink="false">wax-helsinki-mix-024</guid>
       <enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/waxmix-024.mp3" length="194448717" type="audio/mpeg" />
       <itunes:duration>2:15:02</itunes:duration>
-      <itunes:explicit>no</itunes:explicit>
+      <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:author>wax helsinki</itunes:author>
       <itunes:summary>Long corridors of groove and haze, tracing a slow arc between tension and release.</itunes:summary>
@@ -39,7 +39,7 @@
       <guid isPermaLink="false">wax-helsinki-mix-023</guid>
       <enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/waxmix-023.mp3" length="83209721" type="audio/mpeg" />
       <itunes:duration>57:47</itunes:duration>
-      <itunes:explicit>no</itunes:explicit>
+      <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:author>wax helsinki</itunes:author>
       <itunes:summary>Warm bass gravity with flickers of light, a compact trip through velvet motion.</itunes:summary>
@@ -52,7 +52,7 @@
       <guid isPermaLink="false">wax-helsinki-mix-022</guid>
       <enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/waxmix-022.mp3" length="119531716" type="audio/mpeg" />
       <itunes:duration>1:23:00</itunes:duration>
-      <itunes:explicit>no</itunes:explicit>
+      <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:author>wax helsinki</itunes:author>
       <itunes:summary>Crisp percussion over a steady undertow, all angles softened by nocturnal air.</itunes:summary>
@@ -65,7 +65,7 @@
       <guid isPermaLink="false">wax-helsinki-mix-021</guid>
       <enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/wax-off-helsinki-2013.mp3" length="183822732" type="audio/mpeg" />
       <itunes:duration>2:07:39</itunes:duration>
-      <itunes:explicit>no</itunes:explicit>
+      <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:author>wax helsinki</itunes:author>
       <itunes:summary>Live-room friction and crowd heat, captured as a raw ribbon of forward motion.</itunes:summary>
@@ -78,7 +78,7 @@
       <guid isPermaLink="false">wax-helsinki-mix-020</guid>
       <enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/waxmix-020.mp3" length="156571264" type="audio/mpeg" />
       <itunes:duration>2:10:28</itunes:duration>
-      <itunes:explicit>no</itunes:explicit>
+      <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:author>wax helsinki</itunes:author>
       <itunes:summary>Hypnotic loops tightening and loosening like breath in a darkened warehouse.</itunes:summary>
@@ -91,7 +91,7 @@
       <guid isPermaLink="false">wax-helsinki-mix-019</guid>
       <enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/elmo-mix-wappu-aatto-2013.mp3" length="123696691" type="audio/mpeg" />
       <itunes:duration>1:43:04</itunes:duration>
-      <itunes:explicit>no</itunes:explicit>
+      <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:author>wax helsinki</itunes:author>
       <itunes:summary>Lean grooves and low-end murmurs, built for locked focus and moving silhouettes.</itunes:summary>
@@ -104,7 +104,7 @@
       <guid isPermaLink="false">wax-helsinki-mix-018</guid>
       <enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/letkee-kesa-2008-mix.mp3" length="51420052" type="audio/mpeg" />
       <itunes:duration>53:33</itunes:duration>
-      <itunes:explicit>no</itunes:explicit>
+      <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:author>wax helsinki</itunes:author>
       <itunes:summary>Sun-faded moods and loose rhythm dust, drifting between memory and breeze.</itunes:summary>
@@ -117,7 +117,7 @@
       <guid isPermaLink="false">wax-helsinki-mix-017</guid>
       <enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/stelmo-2008-10-11.mp3" length="108106072" type="audio/mpeg" />
       <itunes:duration>1:15:03</itunes:duration>
-      <itunes:explicit>no</itunes:explicit>
+      <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:author>wax helsinki</itunes:author>
       <itunes:summary>House warmth in soft focus, balancing glide, bounce, and late-hour shimmer.</itunes:summary>
@@ -130,7 +130,7 @@
       <guid isPermaLink="false">wax-helsinki-mix-016</guid>
       <enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/dj-set-2008-11-11.mp3" length="102323809" type="audio/mpeg" />
       <itunes:duration>1:11:03</itunes:duration>
-      <itunes:explicit>no</itunes:explicit>
+      <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:author>wax helsinki</itunes:author>
       <itunes:summary>Stripped forms and suspended tension, a minimal current with quiet insistence.</itunes:summary>
@@ -143,7 +143,7 @@
       <guid isPermaLink="false">wax-helsinki-mix-015</guid>
       <enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/bar-loop-2008-06-11-pt-1-2.mp3" length="61712861" type="audio/mpeg" />
       <itunes:duration>42:51</itunes:duration>
-      <itunes:explicit>no</itunes:explicit>
+      <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:author>wax helsinki</itunes:author>
       <itunes:summary>A live cut of intimate swing, where deep chords lean into floor-level heat.</itunes:summary>
@@ -156,7 +156,7 @@
       <guid isPermaLink="false">wax-helsinki-mix-014</guid>
       <enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/live-bar-loop-2008-06-11.mp3" length="77191377" type="audio/mpeg" />
       <itunes:duration>53:36</itunes:duration>
-      <itunes:explicit>no</itunes:explicit>
+      <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:author>wax helsinki</itunes:author>
       <itunes:summary>Two voices in dialogue, carving space with patient pressure and room tone.</itunes:summary>
@@ -169,7 +169,7 @@
       <guid isPermaLink="false">wax-helsinki-mix-013</guid>
       <enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/dj-set-loop-2010-05-28.mp3" length="95960921" type="audio/mpeg" />
       <itunes:duration>1:19:58</itunes:duration>
-      <itunes:explicit>no</itunes:explicit>
+      <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:author>wax helsinki</itunes:author>
       <itunes:summary>After-hours shapes and elastic cadence, held together by a smoky underglow.</itunes:summary>
@@ -182,7 +182,7 @@
       <guid isPermaLink="false">wax-helsinki-mix-012</guid>
       <enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/line-2009-11-06-loop.mp3" length="113827106" type="audio/mpeg" />
       <itunes:duration>1:34:51</itunes:duration>
-      <itunes:explicit>no</itunes:explicit>
+      <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:author>wax helsinki</itunes:author>
       <itunes:summary>Chilled propulsion with a distant gleam, like neon reflected on wet pavement.</itunes:summary>
@@ -195,7 +195,7 @@
       <guid isPermaLink="false">wax-helsinki-mix-011</guid>
       <enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/at-beatroot-2008-11-15.mp3" length="149849985" type="audio/mpeg" />
       <itunes:duration>2:04:52</itunes:duration>
-      <itunes:explicit>no</itunes:explicit>
+      <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:author>wax helsinki</itunes:author>
       <itunes:summary>Warehouse weight and grainy momentum, driven by tactile rhythm and intent.</itunes:summary>
@@ -208,7 +208,7 @@
       <guid isPermaLink="false">wax-helsinki-mix-010</guid>
       <enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/beatroot_2010-03-27.m4a" length="197827416" type="audio/mp4" />
       <itunes:duration>1:40:12</itunes:duration>
-      <itunes:explicit>no</itunes:explicit>
+      <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:author>wax helsinki</itunes:author>
       <itunes:summary>Raw club energy rendered as rolling steel, sparks, and low-frequency pull.</itunes:summary>
@@ -221,7 +221,7 @@
       <guid isPermaLink="false">wax-helsinki-mix-009</guid>
       <enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/studiomix-2014-12-19-p3.mp3" length="117264751" type="audio/mpeg" />
       <itunes:duration>48:51</itunes:duration>
-      <itunes:explicit>no</itunes:explicit>
+      <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:author>wax helsinki</itunes:author>
       <itunes:summary>Punchy contours and deep flow, a compact map of tension points and release.</itunes:summary>
@@ -234,7 +234,7 @@
       <guid isPermaLink="false">wax-helsinki-mix-008</guid>
       <enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/studiomix-2014-12-19-p2.mp3" length="324164996" type="audio/mpeg" />
       <itunes:duration>2:15:04</itunes:duration>
-      <itunes:explicit>no</itunes:explicit>
+      <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:author>wax helsinki</itunes:author>
       <itunes:summary>Dubby textures and long pressure lines, stretching time into a single arc.</itunes:summary>
@@ -247,7 +247,7 @@
       <guid isPermaLink="false">wax-helsinki-mix-007</guid>
       <enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/studiomix-2014-12-19-p1.mp3" length="229834743" type="audio/mpeg" />
       <itunes:duration>1:35:46</itunes:duration>
-      <itunes:explicit>no</itunes:explicit>
+      <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:author>wax helsinki</itunes:author>
       <itunes:summary>Dense yet breathable, with deep motion threading through shifting shadows.</itunes:summary>
@@ -260,7 +260,7 @@
       <guid isPermaLink="false">wax-helsinki-mix-006</guid>
       <enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/6.mp3" length="87576642" type="audio/mpeg" />
       <itunes:duration>1:12:58</itunes:duration>
-      <itunes:explicit>no</itunes:explicit>
+      <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:author>wax helsinki</itunes:author>
       <itunes:summary>Driving drums and hypnotic undertones, tuned for tunnel vision and lift.</itunes:summary>
@@ -273,7 +273,7 @@
       <guid isPermaLink="false">wax-helsinki-mix-005</guid>
       <enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/5.mp3" length="50315750" type="audio/mpeg" />
       <itunes:duration>52:24</itunes:duration>
-      <itunes:explicit>no</itunes:explicit>
+      <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:author>wax helsinki</itunes:author>
       <itunes:summary>Groove-led and sharp-edged, where swing flickers against industrial grain.</itunes:summary>
@@ -286,7 +286,7 @@
       <guid isPermaLink="false">wax-helsinki-mix-004</guid>
       <enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/4.mp3" length="194481666" type="audio/mpeg" />
       <itunes:duration>2:15:03</itunes:duration>
-      <itunes:explicit>no</itunes:explicit>
+      <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:author>wax helsinki</itunes:author>
       <itunes:summary>A long-form descent through deep strata, equal parts force and atmosphere.</itunes:summary>
@@ -299,7 +299,7 @@
       <guid isPermaLink="false">wax-helsinki-mix-003</guid>
       <enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/3.mp3" length="324164996" type="audio/mpeg" />
       <itunes:duration>2:15:04</itunes:duration>
-      <itunes:explicit>no</itunes:explicit>
+      <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:author>wax helsinki</itunes:author>
       <itunes:summary>Dark percussion and dubbed space, unfolding like machinery in slow motion.</itunes:summary>
@@ -312,7 +312,7 @@
       <guid isPermaLink="false">wax-helsinki-mix-002</guid>
       <enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/2.mp3" length="117264751" type="audio/mpeg" />
       <itunes:duration>48:51</itunes:duration>
-      <itunes:explicit>no</itunes:explicit>
+      <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:author>wax helsinki</itunes:author>
       <itunes:summary>Soulful traces inside a heads-down throb, balancing warmth with restless push.</itunes:summary>
@@ -325,7 +325,7 @@
       <guid isPermaLink="false">wax-helsinki-mix-001</guid>
       <enclosure url="https://pub-49beae77ee4c444ba04415fd545073df.r2.dev/1.mp3" length="66356865" type="audio/mpeg" />
       <itunes:duration>55:17</itunes:duration>
-      <itunes:explicit>no</itunes:explicit>
+      <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:author>wax helsinki</itunes:author>
       <itunes:summary>A foundational pulse: classic rhythm forms reframed in raw, nocturnal tone.</itunes:summary>
