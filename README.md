@@ -64,13 +64,14 @@ The "Listen on" links (in the "Podcast feed" strip on the home page and every mi
 
 ```python
 PODCAST_LINKS: list[tuple[str, str]] = [
-    ("Spotify", "https://open.spotify.com/show/4P4GaaiaL5Nss6wHZUZYSJ"),
     # ("Apple Podcasts", "https://podcasts.apple.com/podcast/idXXXXXXXXXX"),
     # ("YouTube", "https://www.youtube.com/@waxhelsinki"),
 ]
 ```
 
 To add a platform, add (or uncomment) one `("Label", "https://...")` line, then run `python3 scripts/build.py` (or `./deploy.sh`). URLs must be absolute `https://` URLs; list order is display order. In `index.html` the block lives between `<!-- PODCAST-LINKS-START -->` / `<!-- PODCAST-LINKS-END -->` (generated, do not edit by hand); mix pages get it via the `{{podcastLinks}}` placeholder in `_template/mix.html`. With an empty list the block and `sameAs` are omitted.
+
+The list is currently empty (no platform links are shown). Spotify was removed because it rejects music-only shows. This is unrelated to the Spotify playlist link in the "Connect" footer, which stays.
 
 ## Deploy (manual)
 
